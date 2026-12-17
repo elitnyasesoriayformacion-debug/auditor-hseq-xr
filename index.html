@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Auditor HSEQ XR</title>
+<meta name="theme-color" content="#0b0614">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Auditor HSEQ">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="c"></canvas>
+  <div id="vignette"></div>
+
+  <header id="hud" hidden>
+    <div class="hl">
+      <div class="brand">AUDITOR <b>HSEQ</b> XR</div>
+      <div class="chip" id="zoneChip">Recepción</div>
+      <div class="chip" id="timer">00:00</div>
+    </div>
+    <div class="hr">
+      <button class="ib" id="bDocs" title="Carpeta de evidencias"><span>📁</span><i>Carpeta</i></button>
+      <button class="ib" id="bFind" title="Hallazgos"><span>📝</span><i>Hallazgos</i><em id="fCount">0</em></button>
+      <button class="ib" id="bMap" title="Ir a una zona"><span>🗺️</span><i>Ir a</i></button>
+      <button class="ib" id="bSet" title="Ajustes"><span>⚙️</span><i>Ajustes</i></button>
+      <button class="ib" id="bGyro" title="Mirar con el giroscopio (360°)" hidden><span>🧭</span><i>360°</i></button>
+      <button class="ib xr" id="bVR" title="Realidad virtual" hidden><span>🥽</span><i>VR</i></button>
+      <button class="ib xr" id="bAR" title="Realidad aumentada" hidden><span>📱</span><i>RA</i></button>
+      <button class="ib end" id="bEnd" title="Cerrar auditoría"><span>🏁</span><i>Cerrar</i></button>
+    </div>
+  </header>
+
+  <div id="reticle" hidden></div>
+  <button id="aimBtn" hidden></button>
+  <div id="joy" hidden><div id="knob"></div></div>
+  <div id="hint" hidden>WASD / flechas para moverte · arrastra para mirar · clic o toca un objeto para inspeccionar</div>
+  <div id="toast"></div>
+  <div id="loadchip" class="chip" style="position:absolute;left:10px;bottom:10px;z-index:40">Cargando entorno… 0%</div>
+
+  <div id="root"></div>
+</div>
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

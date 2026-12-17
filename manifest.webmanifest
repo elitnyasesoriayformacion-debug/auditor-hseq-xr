@@ -1,0 +1,17 @@
+{
+  "name": "Auditor HSEQ XR",
+  "short_name": "Auditor HSEQ",
+  "description": "Simulador de auditorías HSEQ (ISO 9001, 14001, 45001) en 3D, realidad virtual y aumentada, con auditado de IA.",
+  "lang": "es",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b0614",
+  "theme_color": "#0b0614",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

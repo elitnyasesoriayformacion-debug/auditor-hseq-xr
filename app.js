@@ -574,12 +574,14 @@ function applyLook() { if (!renderer.xr.isPresenting) { rig.rotation.y = yawV; i
 rig.position.set(S.pos[0], 0, S.pos[1]); applyLook();
 addEventListener('keydown', e => { if (/INPUT|TEXTAREA|SELECT/.test((e.target.tagName || ''))) return; keys[e.code] = true; if (e.code === 'KeyE' || e.code === 'Enter') interactAim(); if (e.code === 'Escape') closePanel(); });
 addEventListener('keyup', e => { keys[e.code] = false; });
+const lookK = {};
+document.querySelectorAll('#lookpad button').forEach(b => { const k = b.dataset.l; b.addEventListener('pointerdown', e => { lookK[k] = true; e.preventDefault(); }); ['pointerup', 'pointerleave', 'pointercancel'].forEach(t => b.addEventListener(t, () => { lookK[k] = false; })); });
 canvas.addEventListener('contextmenu', e => e.preventDefault());
 canvas.addEventListener('pointerdown', e => {
   if (!S.started || root.firstChild) return;
   canvas.setPointerCapture(e.pointerId);
   const touch = e.pointerType === 'touch';
-  const isJoy = touch && e.clientX < innerWidth * 0.42 && e.clientY > innerHeight * 0.4;
+  const isJoy = touch && e.clientX < innerWidth * 0.32 && e.clientY > innerHeight * 0.6;
   ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, t: performance.now(), joy: isJoy, moved: false });
   if (isJoy) { const j = $('#joy'); j.hidden = false; j.style.left = e.clientX + 'px'; j.style.top = e.clientY + 'px'; $('#knob').style.transform = ''; }
 });
@@ -634,6 +636,7 @@ function move(dt) {
   if (keys.KeyD) fx += 1; if (keys.KeyA) fx -= 1;
   if (keys.PageUp) { pitchV = clamp(pitchV + 1.4 * dt, -1.55, 1.55); applyLook(); } if (keys.PageDown) { pitchV = clamp(pitchV - 1.4 * dt, -1.55, 1.55); applyLook(); }
   if (keys.ArrowLeft && !renderer.xr.isPresenting) { yawV += 1.8 * dt; applyLook(); } if (keys.ArrowRight && !renderer.xr.isPresenting) { yawV -= 1.8 * dt; applyLook(); }
+  if (!renderer.xr.isPresenting) { if (lookK.left) yawV += 1.8 * dt; if (lookK.right) yawV -= 1.8 * dt; if (lookK.up) pitchV = clamp(pitchV + 1.4 * dt, -1.55, 1.55); if (lookK.down) pitchV = clamp(pitchV - 1.4 * dt, -1.55, 1.55); if (lookK.left || lookK.right || lookK.up || lookK.down) applyLook(); }
   fz += -joy.y; fx += joy.x;
   if (renderer.xr.isPresenting) { const s = renderer.xr.getSession(); if (s) for (const src of s.inputSources) { const a = src.gamepad && src.gamepad.axes; if (a && a.length >= 4) { if (Math.abs(a[2]) > 0.15) fx += a[2]; if (Math.abs(a[3]) > 0.15) fz += -a[3]; } } }
   const L = Math.hypot(fx, fz); if (L < 0.05) return; if (L > 1) { fx /= L; fz /= L; }

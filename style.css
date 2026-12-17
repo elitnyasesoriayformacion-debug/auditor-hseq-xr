@@ -100,3 +100,7 @@ textarea{min-height:96px;resize:vertical}
 h1.big{margin:0 0 4px;font-size:26px;letter-spacing:.04em}
 h1.big b{color:var(--mag)}
 @media(max-width:700px){.ib i{display:none}.ib{min-width:42px}.brand{font-size:11px}#hint{display:none}}
+#lookpad{position:absolute;right:12px;bottom:70px;width:132px;height:96px;z-index:30;display:grid;grid-template-columns:repeat(3,44px);grid-template-rows:repeat(2,44px);gap:4px;opacity:.85}
+#lookpad button{width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:rgba(20,10,40,.7);color:#fff;font-size:18px;touch-action:none;user-select:none;-webkit-user-select:none}
+#lookpad button:active{background:rgba(255,59,212,.5)}
+#lookpad [data-l=up]{grid-column:2;grid-row:1}#lookpad [data-l=left]{grid-column:1;grid-row:2}#lookpad [data-l=down]{grid-column:2;grid-row:2}#lookpad [data-l=right]{grid-column:3;grid-row:2}

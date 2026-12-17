@@ -1,4 +1,4 @@
-const V = 'ahxr-v3';
+const V = 'ahxr-v4';
 // Código (html/js/css): primero la red, así siempre se ve la última versión; sin internet usa la copia guardada.
 // Recursos pesados (texturas, modelos, cielo): primero la copia guardada, y se guardan la primera vez que se usan.
 const CORE = ['./', './index.html', './style.css', './app.js', './data.js', './quiz.js', './manifest.webmanifest', './lib/three.module.min.js', './lib/loaders/GLTFLoader.js', './lib/loaders/RGBELoader.js', './lib/utils/BufferGeometryUtils.js', './icons/icon-192.png', './icons/icon-512.png'];
